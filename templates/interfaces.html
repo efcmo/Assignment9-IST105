@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interfaces for {{ device_ip }}</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+
+<h1>Interfaces for device {{ device_ip }}</h1>
+
+<a href="/devices/">Back to Devices</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Port Type</th>
+    </tr>
+
+    {% for i in interfaces %}
+    <tr>
+        <td>{{ i.ifName }}</td>
+        <td>{{ i.status }}</td>
+        <td>{{ i.portType }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

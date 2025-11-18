@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DNAC Devices</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 8px; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+
+<h1>Network Devices</h1>
+
+<a href="/">Back to Logs</a>
+
+<table>
+    <tr>
+        <th>Hostname</th>
+        <th>Management IP</th>
+        <th>Type</th>
+        <th>Action</th>
+    </tr>
+
+    {% for d in devices %}
+    <tr>
+        <td>{{ d.hostname }}</td>
+        <td>{{ d.managementIpAddress }}</td>
+        <td>{{ d.type }}</td>
+        <td><a href="/interfaces/{{ d.managementIpAddress }}/">View Interfaces</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
